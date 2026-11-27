@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hael Abbot - Chat</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <main class="container-chat">
+        <!-- Cabeçalho do Chat -->
+        <header class="chat-header">
+            <div class="status-avatar">
+                <div class="avatar">HA</div>
+                <span class="status-online"></span>
+            </div>
+            <div class="info-usuario">
+                <h2>.✦Hael Abbot⟡ ݁₊ .</h2>
+                <p>⊹ ࣪ ˖ ໒꒱ online agora</p>
+            </div>
+        </header>
+
+        <!-- Histórico de Mensagens -->
+        <section class="chat-mensagens" id="caixaChat">
+            <div class="mensagem mensagem-recebida">
+                <p>Olá! Seja bem-vindo ao meu espaço. Como posso te ajudar hoje? ✦</p>
+                <span class="hora">14:00</span>
+            </div>
+        </section>
+
+        <!-- Área de Envio -->
+        <form class="chat-input-area" id="formChat">
+            <label for="mensagem-input" class="sr-only">Digite sua mensagem</label>
+            <input type="text" id="mensagem-input" name="mensagem" placeholder="Digite sua mensagem..." required autocomplete="off">
+            <button type="submit" class="btn-enviar" id="btnEnviar">Enviar</button>
+        </form>
+    </main>
+
+    <script>
+        const caixaChat = document.querySelector('#caixaChat');
+        const formChat = document.querySelector('#formChat');
+        const inputMensagem = document.querySelector('#mensagem-input');
+        const btnEnviar = document.querySelector('#btnEnviar');
+
+        // Guarda o contexto da conversa para enviar à IA
+        const historicoConversa = [];
+
+        function obterHoraAtual() {
+            const agora = new Date();
+            return agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        function adicionarMensagemNaTela(tipo, texto) {
+            const divMensagem = document.createElement('div');
+            divMensagem.className = `mensagem ${tipo === 'user' ? 'mensagem-enviada' : 'mensagem-recebida'}`;
+
+            const pTexto = document.createElement('p');
+            pTexto.textContent = texto;
+
+            const spanHora = document.createElement('span');
+            spanHora.className = 'hora';
+            spanHora.textContent = obterHoraAtual();
+
+            divMensagem.appendChild(pTexto);
+            divMensagem.appendChild(spanHora);
+            caixaChat.appendChild(divMensagem);
+
+            // Rola o chat automaticamente para a última mensagem
+            caixaChat.scrollTop = caixaChat.scrollHeight;
+        }
+
+        formChat.addEventListener('submit', async (evento) => {
+            evento.preventDefault(); // Evita que a página recarregue
+
+            const textoMensagem = inputMensagem.value.trim();
+            if (!textoMensagem) return;
+
+            // Mostra a mensagem do usuário e salva no histórico
+            adicionarMensagemNaTela('user', textoMensagem);
+            historicoConversa.push({ role: 'user', content: textoMensagem });
+
+            inputMensagem.value = '';
+            btnEnviar.disabled = true;
+            btnEnviar.textContent = '...';
+
+            try {
+                const respostaServidor = await fetch('/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ historico: historicoConversa })
+                });
+
+                const dados = await respostaServidor.json();
+
+                if (!respostaServidor.ok) {
+                    adicionarMensagemNaTela('bot', `Erro: ${dados.erro}`);
+                    return;
+                }
+
+                // Mostra a resposta da IA e salva no histórico para manter a memória
+                adicionarMensagemNaTela('bot', dados.resposta);
+                historicoConversa.push({ role: 'assistant', content: dados.resposta });
+
+            } catch (erro) {
+                adicionarMensagemNaTela('bot', 'Erro ao conectar com o servidor.');
+            } finally {
+                btnEnviar.disabled = false;
+                btnEnviar.textContent = 'Enviar';
+                inputMensagem.focus();
+            }
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hael Abbot - Contato</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-image: url('heaven.png');
+            background-size: cover;    
+            background-position: center;
+            background-repeat: no-repeat;
+            color: #ffbe9f;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container-formulario {
+            background-color: #9e480286;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px #a55e1bfb;
+            width: 100%;
+            max-width: 400px;
+            border: 1px solid #fd6500;
+        }
+
+        .card-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .container-formulario h2 {
+            color: #ffd09b;
+            margin: 10px 0;
+        }
+
+        .card-header p {
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .grupo-input {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            color: #fff7f3;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 2px solid #9c5959;
+            background-color: #211919;
+            color: #ffffff;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            border-color: #c3fffc;
+            box-shadow: 0 0 8px rgba(97, 205, 226, 0.5);
+        }
+
+        .campo-senha {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .campo-senha input {
+            padding-right: 45px;
+        }
+
+        .btn-eye {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent !important;
+            border: none !important;
+            cursor: pointer;
+            color: #a58f8f;
+            padding: 0 !important;
+            margin: 0 !important;
+            width: auto !important;
+            box-shadow: none !important;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.2s ease;
+        }
+
+        .btn-eye:hover {
+            background: transparent !important;
+            color: #ffd09b;
+        }
+
+        .btn-enviar {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 8px;
+            background-color: #ffffff;
+            color: #fc8600;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-enviar:hover {
+            background-color: #ffaa49;
+        }
+    </style>
+</head>
+<body>
+
+    <main class="container-formulario">
+        <header class="card-header">
+            <div class="avatar">⊹ ࣪ ˖ ໒꒱bem-vindo ao site de:</div>
+            <h2>.✦Hael Abbot⟡ ݁₊ .</h2>
+            <p>preencha o formulário abaixo.</p>
+        </header>
+
+        <form class="form-contato" action="chat.html">
+            <div class="grupo-input">
+                <label for="nome">Nome</label>
+                <input type="text" id="nome" name="nome" placeholder="Digite seu nome" required>
+            </div>
+
+            <div class="grupo-input">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" placeholder="Digite seu email" required>
+            </div>
+
+            <div class="grupo-input">
+                <label for="senha">Senha</label>
+                <div class="campo-senha">
+                    <input type="password" id="senha" name="senha" placeholder="Digite sua senha" required>
+                    <button type="button" id="btn-toggle-senha" class="btn-eye" aria-label="Alternar visão da senha">
+                        <!-- Ícone do Olho Aberto em SVG -->
+                        <svg id="icone-olho" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-enviar">Enviar</button>
+        </form>
+    </main>
+
+    <script>
+        const btnToggle = document.getElementById('btn-toggle-senha');
+        const inputSenha = document.getElementById('senha');
+
+        const svgOlhoAberto = `
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+            </svg>`;
+
+        const svgOlhoFechado = `
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                <line x1="1" y1="1" x2="23" y2="23"></line>
+            </svg>`;
+
+        btnToggle.addEventListener('click', function() {
+            if (inputSenha.type === 'password') {
+                inputSenha.type = 'text';
+                btnToggle.innerHTML = svgOlhoFechado;
+            } else {
+                inputSenha.type = 'password';
+                btnToggle.innerHTML = svgOlhoAberto;
+            }
+        });
+    </script>
+</body>
+</html>
